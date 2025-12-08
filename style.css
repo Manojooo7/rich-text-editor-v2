@@ -1,0 +1,272 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { 
+  font-family: sans-serif; 
+  height: 100vh; 
+  display: flex; 
+  background:#f3f4f6;
+  overflow: hidden;
+}
+
+/* Layout */
+.sidebar {
+  width: 220px;
+  background: #111827;
+  color: #e5e7eb;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.sidebar h2 { font-size: 16px; margin-bottom: 8px; }
+.block-btn {
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: #1f2937;
+  border: 1px solid #374151;
+  font-size: 14px;
+  cursor: pointer;
+  text-align: left;
+}
+.block-btn:hover { background: #4b5563; }
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  gap: 8px;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Toolbar */
+.toolbar {
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  align-items: center;
+}
+.toolbar button, .toolbar input[type="color"] {
+  border-radius: 4px;
+  border: 1px solid #d1d5db;
+  background: #f9fafb;
+  padding: 4px 8px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.toolbar button.active {
+  background: #2563eb;
+  color: white;
+  border-color: #2563eb;
+}
+
+/* Canvas */
+.canvas-wrapper {
+  flex: 1;
+  background: #e5e7eb;
+  padding: 0;
+  border-radius: 8px;
+  display: flex;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+.canvas-root {
+  flex: 1;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+
+.split-container {
+  display: flex;
+  flex: 1 1 auto;
+  position: relative;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.split-vertical { flex-direction: row; }
+.split-horizontal { flex-direction: column; }
+
+.pane {
+  flex: 1 1 auto;
+  border: none;
+  position: relative;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  box-sizing: border-box;
+  background: white;
+}
+
+.pane.selected {
+  box-shadow: inset 0 0 0 2px #2563eb;
+  z-index: 1;
+}
+
+/* Context Menu */
+.context-menu {
+  position: fixed;
+  background: white;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  padding: 4px 0;
+  z-index: 1000;
+  min-width: 160px;
+  display: none;
+}
+.context-menu.show {
+  display: block;
+}
+.context-menu-item {
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 13px;
+  color: #374151;
+}
+.context-menu-item:hover {
+  background: #f3f4f6;
+}
+.context-menu-divider {
+  height: 1px;
+  background: #e5e7eb;
+  margin: 4px 0;
+}
+
+.blocks-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.block {
+  border-radius: 4px;
+  border: 1px dashed #d1d5db;
+  padding: 4px 6px;
+  cursor: text;
+  background: #f9fafb;
+  position: relative;
+  min-height: 40px;
+  resize: vertical;
+  overflow: auto;
+}
+.block.selected {
+  border-style: solid;
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+.block[contenteditable="true"]:focus {
+  outline: none;
+}
+.block-resize-handle {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 16px;
+  height: 16px;
+  cursor: nwse-resize;
+  background: linear-gradient(135deg, transparent 50%, #9ca3af 50%);
+  border-bottom-right-radius: 4px;
+  z-index: 10;
+  pointer-events: auto;
+}
+.block.selected .block-resize-handle {
+  background: linear-gradient(135deg, transparent 50%, #2563eb 50%);
+}
+.block-resize-handle:hover {
+  background: linear-gradient(135deg, transparent 50%, #6b7280 50%);
+}
+
+/* Image Block */
+.image-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.image-upload-btn,
+.image-url-btn,
+.image-change-btn {
+  padding: 6px 12px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.image-upload-btn:hover,
+.image-url-btn:hover,
+.image-change-btn:hover {
+  background: #1d4ed8;
+}
+
+.image-url-input {
+  padding: 6px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 13px;
+  min-width: 200px;
+}
+
+.image-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.block-image {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 4px;
+}
+
+.image-change-btn {
+  align-self: center;
+}
+
+/* Resizer */
+.resizer {
+  position: absolute;
+  background: #e5e7eb;
+  z-index: 100;
+  transition: background 0.2s;
+}
+.resizer:hover {
+  background: #2563eb;
+}
+.split-vertical > .resizer {
+  width: 2px;
+  cursor: col-resize;
+  top: 0;
+  bottom: 0;
+}
+.split-horizontal > .resizer {
+  height: 2px;
+  cursor: row-resize;
+  left: 0;
+  right: 0;
+}

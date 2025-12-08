@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medical Report Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="sidebar">
+    <h2>Blocks</h2>
+    <button class="block-btn" data-type="h1">Header</button>
+    <button class="block-btn" data-type="p">Text</button>
+    <button class="block-btn" data-type="img">Image</button>
+    <button class="block-btn" data-type="ul">Bullet List</button>
+    <button class="block-btn" data-type="ol">Numbered List</button>
+    <small style="margin-top:12px;color:#9ca3af;">
+      Click a pane, then click a block to insert.
+    </small>
+  </div>
+
+  <div class="main">
+    <div class="toolbar">
+      <span style="font-size:13px;color:#6b7280;">Text tools (selected block)</span>
+      <button data-cmd="bold"><b>B</b></button>
+      <button data-cmd="italic"><i>I</i></button>
+      <button data-cmd="justifyLeft">L</button>
+      <button data-cmd="justifyCenter">C</button>
+      <button data-cmd="justifyRight">R</button>
+      <label style="font-size:13px;color:#6b7280;">Color</label>
+      <input type="color" id="colorPicker" />
+    </div>
+
+    <div class="canvas-wrapper">
+      <div class="canvas-root">
+        <div class="split-container split-vertical" id="rootSplit">
+          <div class="pane selected">
+            <div class="blocks-container"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Context Menu -->
+  <div class="context-menu" id="contextMenu">
+    <div class="context-menu-item" data-action="split-vertical">Split Vertically</div>
+    <div class="context-menu-item" data-action="split-horizontal">Split Horizontally</div>
+    <div class="context-menu-divider"></div>
+    <div class="context-menu-item" data-action="remove-pane" style="color: #dc2626;">Remove Pane</div>
+    <div class="context-menu-divider"></div>
+    <div class="context-menu-item" data-action="remove-block" style="color: #dc2626;">Remove Block</div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
