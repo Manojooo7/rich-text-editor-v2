@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medical Report Editor - Web Component</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+    
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    
+    .header {
+      text-align: center;
+      color: white;
+      margin-bottom: 40px;
+    }
+    
+    .header h1 {
+      font-size: 48px;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+    
+    .header p {
+      font-size: 20px;
+      opacity: 0.9;
+    }
+    
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    
+    .card h2 {
+      color: #667eea;
+      margin-bottom: 15px;
+      font-size: 24px;
+    }
+    
+    .card p {
+      color: #4b5563;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    
+    .links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+    
+    .link-card {
+      background: #f9fafb;
+      border: 2px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 20px;
+      text-decoration: none;
+      color: #374151;
+      transition: all 0.3s;
+      display: block;
+    }
+    
+    .link-card:hover {
+      border-color: #667eea;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+    }
+    
+    .link-card h3 {
+      color: #667eea;
+      margin-bottom: 8px;
+      font-size: 18px;
+    }
+    
+    .link-card p {
+      font-size: 14px;
+      margin: 0;
+    }
+    
+    .demo-button {
+      display: inline-block;
+      background: #667eea;
+      color: white;
+      padding: 15px 30px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 18px;
+      transition: all 0.3s;
+      margin: 10px;
+    }
+    
+    .demo-button:hover {
+      background: #5568d3;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+    }
+    
+    .demo-button.secondary {
+      background: #6b7280;
+    }
+    
+    .demo-button.secondary:hover {
+      background: #4b5563;
+    }
+    
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+    
+    .feature {
+      background: #f0f4ff;
+      padding: 15px;
+      border-radius: 8px;
+      border-left: 4px solid #667eea;
+    }
+    
+    .feature h4 {
+      color: #667eea;
+      margin-bottom: 5px;
+      font-size: 16px;
+    }
+    
+    .feature p {
+      font-size: 13px;
+      margin: 0;
+      color: #6b7280;
+    }
+    
+    .code-snippet {
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 20px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      margin-top: 15px;
+    }
+    
+    .badge {
+      display: inline-block;
+      background: #10b981;
+      color: white;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-left: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🏥 Medical Report Editor</h1>
+      <p>Web Component for Any Framework</p>
+    </div>
+    
+    <div class="card">
+      <h2>🚀 Quick Start</h2>
+      <p>
+        The Medical Report Editor is now available as a self-contained Web Component that works
+        with vanilla JavaScript, React, Angular, Vue, .NET, and any other web framework.
+      </p>
+      
+      <div style="text-align: center; margin-top: 30px;">
+        <a href="demo/demo.html" class="demo-button">Try Live Demo</a>
+        <a href="demo/demo-react.html" class="demo-button secondary">React Demo</a>
+      </div>
+    </div>
+    
+    <div class="card">
+      <h2>📦 Installation</h2>
+      <p>Choose your preferred method:</p>
+      
+      <div class="code-snippet">
+&lt;!-- Option 1: Local File --&gt;
+&lt;script src="dist/medical-report-editor.js"&gt;&lt;/script&gt;
+
+&lt;!-- Option 2: NPM (after publishing) --&gt;
+npm install medical-report-editor
+
+&lt;!-- Option 3: CDN (after publishing) --&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/medical-report-editor@1.0.0"&gt;&lt;/script&gt;
+      </div>
+    </div>
+    
+    <div class="card">
+      <h2>💻 Usage</h2>
+      <p>Simple as adding an HTML tag:</p>
+      
+      <div class="code-snippet">
+&lt;medical-report-editor id="editor"&gt;&lt;/medical-report-editor&gt;
+
+&lt;script&gt;
+  const editor = document.getElementById('editor');
+  
+  // Get content
+  const html = editor.getContent();
+  
+  // Set content
+  editor.setContent('&lt;div&gt;...&lt;/div&gt;');
+  
+  // Clear editor
+  editor.clear();
+  
+  // Export to JSON
+  const data = editor.exportToJSON();
+&lt;/script&gt;
+      </div>
+    </div>
+    
+    <div class="card">
+      <h2>✨ Features</h2>
+      <div class="features">
+        <div class="feature">
+          <h4>📄 A4 Layout</h4>
+          <p>Professional page format</p>
+        </div>
+        <div class="feature">
+          <h4>✏️ Rich Text</h4>
+          <p>Bold, italic, colors, sizes</p>
+        </div>
+        <div class="feature">
+          <h4>🖼️ Images</h4>
+          <p>Upload, drag-drop, paste</p>
+        </div>
+        <div class="feature">
+          <h4>📝 Lists</h4>
+          <p>Nested bullet & numbered</p>
+        </div>
+        <div class="feature">
+          <h4>🔀 Split Panes</h4>
+          <p>Divide workspace</p>
+        </div>
+        <div class="feature">
+          <h4>📏 Margins</h4>
+          <p>Customizable spacing</p>
+        </div>
+        <div class="feature">
+          <h4>🎨 Shadow DOM</h4>
+          <p>No CSS conflicts</p>
+        </div>
+        <div class="feature">
+          <h4>🌐 Universal</h4>
+          <p>Works everywhere</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="card">
+      <h2>📚 Documentation</h2>
+      <div class="links">
+        <a href="GETTING-STARTED.md" class="link-card">
+          <h3>🚀 Getting Started</h3>
+          <p>Quick start guide and basic usage</p>
+        </a>
+        
+        <a href="README.md" class="link-card">
+          <h3>📖 Full Documentation</h3>
+          <p>Complete API reference and features</p>
+        </a>
+        
+        <a href="INTEGRATION-GUIDE.md" class="link-card">
+          <h3>🔧 Integration Guide</h3>
+          <p>Framework-specific instructions</p>
+        </a>
+        
+        <a href="../WEB-COMPONENT-SUMMARY.md" class="link-card">
+          <h3>📋 Summary</h3>
+          <p>Overview of the web component</p>
+        </a>
+      </div>
+    </div>
+    
+    <div class="card">
+      <h2>🎯 Framework Examples</h2>
+      <div class="links">
+        <a href="demo/demo.html" class="link-card">
+          <h3>Vanilla JS</h3>
+          <p>Pure JavaScript demo</p>
+        </a>
+        
+        <a href="demo/demo-react.html" class="link-card">
+          <h3>React</h3>
+          <p>React integration example</p>
+        </a>
+        
+        <a href="demo/demo-angular.html" class="link-card">
+          <h3>Angular</h3>
+          <p>Angular integration guide</p>
+        </a>
+        
+        <a href="INTEGRATION-GUIDE.md#vuejs" class="link-card">
+          <h3>Vue.js</h3>
+          <p>Vue integration example</p>
+        </a>
+        
+        <a href="INTEGRATION-GUIDE.md#net-blazor" class="link-card">
+          <h3>.NET Blazor</h3>
+          <p>Blazor integration example</p>
+        </a>
+        
+        <a href="INTEGRATION-GUIDE.md#svelte" class="link-card">
+          <h3>Svelte</h3>
+          <p>Svelte integration example</p>
+        </a>
+      </div>
+    </div>
+    
+    <div class="card">
+      <h2>📦 Package Contents</h2>
+      <div class="code-snippet">
+web-component/
+├── dist/
+│   ├── medical-report-editor.js      # Main component
+│   └── medical-report-editor.d.ts    # TypeScript types
+├── demo/
+│   ├── demo.html                     # Vanilla JS demo
+│   ├── demo-react.html               # React demo
+│   └── demo-angular.html             # Angular guide
+├── README.md                         # Documentation
+├── GETTING-STARTED.md                # Quick start
+├── INTEGRATION-GUIDE.md              # Framework guides
+├── package.json                      # NPM config
+└── LICENSE                           # MIT License
+      </div>
+    </div>
+    
+    <div class="card" style="text-align: center;">
+      <h2>🎉 Ready to Use!</h2>
+      <p>
+        Your Medical Report Editor is now a professional, reusable web component.<br>
+        Start by trying the demo or integrating it into your application.
+      </p>
+      <div style="margin-top: 30px;">
+        <a href="demo/demo.html" class="demo-button">Open Demo</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
