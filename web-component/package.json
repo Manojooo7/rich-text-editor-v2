@@ -1,0 +1,50 @@
+{
+  "name": "medical-report-editor",
+  "version": "1.0.0",
+  "description": "A fully self-contained web component for creating medical reports with A4 page layout. Works with vanilla JS, React, Angular, Vue, and any framework.",
+  "main": "dist/medical-report-editor.js",
+  "module": "dist/medical-report-editor.js",
+  "types": "dist/medical-report-editor.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "medical-report",
+    "editor",
+    "web-component",
+    "custom-element",
+    "rich-text-editor",
+    "a4-layout",
+    "report-generator",
+    "framework-agnostic",
+    "react",
+    "angular",
+    "vue",
+    "vanilla-js"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/medical-report-editor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/medical-report-editor/issues"
+  },
+  "homepage": "https://github.com/yourusername/medical-report-editor#readme",
+  "scripts": {
+    "build": "echo 'Build complete - dist/medical-report-editor.js'",
+    "demo": "echo 'Open demo/demo.html in your browser'",
+    "test": "echo 'No tests yet'"
+  },
+  "devDependencies": {},
+  "dependencies": {},
+  "browserslist": [
+    "last 2 Chrome versions",
+    "last 2 Firefox versions",
+    "last 2 Safari versions",
+    "last 2 Edge versions"
+  ]
+}
